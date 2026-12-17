@@ -704,6 +704,33 @@ function Page(){
  return <Home/>
 }
 
+function ProductIntro(){
+ const [visible,setVisible]=useState(true)
+ const [leaving,setLeaving]=useState(false)
+ useEffect(()=>{
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){setVisible(false);return}
+  const finish=window.setTimeout(()=>setLeaving(true),2400)
+  const remove=window.setTimeout(()=>setVisible(false),3000)
+  return ()=>{window.clearTimeout(finish);window.clearTimeout(remove)}
+ },[])
+ useEffect(()=>{
+  if(!visible)return
+  const prior=document.body.style.overflow
+  document.body.style.overflow='hidden'
+  return ()=>{document.body.style.overflow=prior}
+ },[visible])
+ if(!visible)return null
+ return <div className={'product-intro'+(leaving?' product-intro--leaving':'')} role="status" aria-label="Loading Navarah products">
+  <img className="intro-logo" src="/navarah-logo.svg" alt="" aria-hidden="true"/>
+  <div className="intro-gallery" aria-hidden="true">{photos.map((photo,index)=>{
+   const ring=index<10?0:1
+   const angle=(index-(ring?10:0))/(ring?9:10)*Math.PI*2-Math.PI/2
+   const x=Math.cos(angle)*(ring?23:43),y=Math.sin(angle)*(ring?22:42)
+   return <img className="intro-product" key={photo} src={photo} alt="" decoding="async" style={{'--i':index,'--x':x.toFixed(1)+'vw','--y':y.toFixed(1)+'vh','--start-x':(x*1.7).toFixed(1)+'vw','--start-y':(y*1.7).toFixed(1)+'vh','--mid-x':(x*.8).toFixed(1)+'vw','--mid-y':(y*.8).toFixed(1)+'vh','--turn':(index%2?'-':'')+(18+index*7)+'deg'}}/>
+  })}</div>
+ </div>
+}
+
 function App(){
  const [open,setOpen]=useState(false)
  useEffect(()=>{applySeo(getMeta(path))},[])
@@ -714,7 +741,7 @@ function App(){
   document.querySelectorAll('h2,.page h1,.product h1').forEach(element=>observer.observe(element))
   return ()=>{observer.disconnect();window.removeEventListener('keydown',close)}
  },[])
- return <><header><div><a href="/shop-all">Products</a></div><a href="/" aria-label="Navarah Food Products home"><Brand/></a><div><button aria-expanded={open} onClick={()=>setOpen(true)}>Menu</button></div></header>
+ return <><ProductIntro/><header><div><a href="/shop-all">Products</a></div><a href="/" aria-label="Navarah Food Products home"><Brand/></a><div><button aria-expanded={open} onClick={()=>setOpen(true)}>Menu</button></div></header>
  {open&&<div className="shade" onClick={()=>setOpen(false)}><aside onClick={event=>event.stopPropagation()}><button autoFocus onClick={()=>setOpen(false)}>Close</button><Links/></aside></div>}
  <Page/><section className="cta"><h2>Craving a taste of home?</h2><p>Message us on Instagram to order your favourite Kerala sweets, savouries and spices, or explore the full range.</p><div className="cta-row"><Enquire/><Browse alt/></div></section><footer><div className="footer-brand"><Brand/><p>Traditional Kerala sweets, savouries and whole spices, handmade in small batches in Thodupuzha.</p></div><Links extra/></footer></>
 }

@@ -160,3 +160,24 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 14px;max
 .page .article-section h2{text-align:left}
 @media(max-width:700px){.guide-cards{grid-template-columns:1fr}.article-cta,.article-links{padding:20px}}
 @media(max-width:650px){.article h1{text-align:left}.product-facts{grid-template-columns:1fr}.product-story h2,.article h2{text-align:left}}
+
+/* The full product range moves through the viewport while the page opens. */
+.product-intro{position:fixed;inset:0;z-index:100;overflow:hidden;background:#fffef9;pointer-events:none;isolation:isolate}
+.product-intro:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#f9f1de,transparent 62%),radial-gradient(#c4cba5 .65px,transparent .9px) 0 0/5px 5px}
+.intro-logo{position:absolute;left:50%;top:50%;z-index:2;width:clamp(115px,16vw,230px);height:auto;max-height:24vh;object-fit:contain;filter:drop-shadow(0 12px 20px #153c2830);animation:logo-arrive 1s cubic-bezier(.2,.9,.25,1) both}
+.intro-gallery{position:absolute;inset:0;perspective:1000px}
+.intro-product{position:absolute;left:50%;top:50%;width:clamp(68px,10vw,145px);height:clamp(68px,10vw,145px);object-fit:cover;border-radius:50%;box-shadow:0 12px 30px #153c2830;opacity:0;will-change:transform,opacity;animation:product-flight 2.35s cubic-bezier(.2,.7,.25,1) both;animation-delay:calc(var(--i)*.035s)}
+.intro-product:nth-child(3n){border-radius:38% 62% 54% 46%}
+.intro-product:nth-child(4n){border-radius:60% 40% 45% 55%}
+.product-intro--leaving{animation:products-clear .6s ease-in both}
+@keyframes product-flight{
+ 0%{opacity:0;transform:translate(calc(-50% + var(--start-x)),calc(-50% + var(--start-y))) scale(.15) rotate(var(--turn))}
+ 25%{opacity:1}
+ 55%{opacity:1;transform:translate(calc(-50% + var(--mid-x)),calc(-50% + var(--mid-y))) scale(1.15) rotate(0deg)}
+ 100%{opacity:1;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1) rotate(0deg)}
+}
+@keyframes products-clear{to{opacity:0;filter:blur(14px)}}
+@keyframes logo-arrive{from{opacity:0;transform:translate(-50%,-50%) scale(.65) rotate(-9deg)}to{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}}
+@media(max-width:700px){.intro-product{width:clamp(50px,17vw,82px);height:clamp(50px,17vw,82px)}}
+@media(prefers-reduced-motion:reduce){.product-intro{display:none}}
+
