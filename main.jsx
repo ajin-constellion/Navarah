@@ -10,7 +10,9 @@ const EDITED='16 December 2026'
 
 const photos=["/catalog/01_jaggery_chips_with_cashews.webp","/catalog/02_rainbow_sugar_balls.webp","/catalog/03_groundnut_jaggery_balls.webp","/catalog/04_maroon_glazed_chips.webp","/catalog/05_red_groundnut_balls.webp","/catalog/06_yellow_orange_sweet_pieces.webp","/catalog/07_red_white_sugar_nests.webp","/catalog/08_dark_millet_balls.webp","/catalog/09_orange_jaggery_balls.webp","/catalog/10_yellow_sev_with_nuts.webp","/catalog/11_reddish_brown_peanut_clusters.webp","/catalog/12_orange_sev.webp","/catalog/13_golden_ring_murukku.webp","/catalog/14_pink_sugar_squares.webp","/catalog/15_colourful_sugar_pieces.webp"]
 const spiceStart = photos.length
-photos.push(...['16_cardamom','17_black_pepper','18_cloves','19_cumin'].map(name => '/catalog/' + name + '.webp'))
+const spiceNames=['16_cardamom','17_black_pepper','18_cloves','19_cumin']
+photos.push(...spiceNames.map(name => '/catalog/' + name + '.webp'))
+const heroSpices=spiceNames.map(name => '/catalog/hero_' + name + '.webp')
 const names=photos.map(url=>url.split('/').pop().slice(3,-5).replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase()))
 const products=names.map(name=>'/product/'+name.toLowerCase().replaceAll(' ','-'))
 
@@ -456,12 +458,12 @@ function Lineup(){
 }
 
 function Home(){
- return <><section className="hero">{[0,12,1,9].map((i,n)=><img key={i} className={'chip c'+n} src={photos[i]} alt="" loading="eager" decoding="async"/>)}<div className="intro"><span>Thodupuzha, Kerala</span><h1>Kerala Sweets &amp; Spices<strong>Navarah</strong></h1><p className="hero-copy">Traditional Kerala sweets, crunchy savouries and whole spices, handmade in small batches in Thodupuzha.</p><div className="cta-row"><Browse/><Enquire alt/></div></div></section>
+ return <><section className="hero">{heroSpices.map((src,n)=><img key={src} className={'chip c'+n} src={src} alt="" loading="eager" decoding="async"/>)}<div className="intro"><span>Thodupuzha, Kerala</span><h1>Kerala Sweets &amp; Spices<strong>Navarah</strong></h1><p className="hero-copy">Traditional Kerala sweets, crunchy savouries and whole spices, handmade in small batches in Thodupuzha.</p><div className="cta-row"><Browse/><Enquire alt/></div></div></section><Lineup/>
  <section className="red wave"><h2>Sweets &amp; savouries</h2><p className="section-lead"><Rich text="Jaggery sweets, groundnut balls, ring murukku, sev and colourful sugar treats, all made in small batches in our Thodupuzha kitchen. Explore the [Kerala sweets and savouries collection](/kerala-sweets-savouries)."/></p><img className="collection" src="/catalog/collection_01_flatlay_snack_range.webp" alt="Navarah assortment of traditional Kerala sweets and savouries" loading="lazy" decoding="async"/><Browse label="Explore all products"/></section>
  <ProductGroup spices/>
  <section className="highlights"><span className="eyebrow">Why Navarah</span><h2>Made in small batches, the traditional way</h2><p className="section-lead">Navarah Food Products brings together the flavours of a Kerala kitchen: freshly prepared snacks, festive sweets and fragrant whole spices, packed with care in Thodupuzha.</p><div className="info-grid three"><article><h3>Fresh sweets &amp; savouries</h3><p>From jaggery chips and nutty sweets to crisp murukku and sev, our snacks are made in small batches and best enjoyed fresh.</p></article><article><h3>Whole Kerala spices</h3><p>Cardamom, black pepper, cloves and cumin with their natural aroma intact, ready for chai, curries and festive cooking.</p></article><article><h3>Order easily on Instagram</h3><p>Message us at @navarahthodupuzha to check availability, arrange delivery or plan a festive and bulk order.</p></article></div><div className="cta-row"><Browse label="Shop all products"/><a className="btn alt" href="/about">Our story</a><a className="btn alt" href="/guides">Kerala food guides</a></div></section>
  <section className="home-guides"><span className="eyebrow">From the kitchen notebook</span><h2>Kerala food guides</h2><p className="section-lead">Simple guides to Kerala sweets, tea-time snacks, whole spices and festive gifting, written from our kitchen in Thodupuzha.</p><div className="guide-cards">{guidePaths.map(p=>{const guide=guidePages[p];return <article key={p}><span className="eyebrow">{guide.topic}</span><h3><a href={p}>{guide.cardTitle}</a></h3><p>{guide.summary}</p><a className="text-link" href={p}>Read the guide</a></article>})}</div></section>
- <Lineup/></>
+ </>
 }
 
 function Collection({kind}){

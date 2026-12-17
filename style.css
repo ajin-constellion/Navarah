@@ -21,7 +21,7 @@ strong{display:block;font-size:26vw;line-height:1}
 h2{font-size:9vw;max-width:13em;transition:.75s}
 h3{font-size:clamp(26px,4.5vw,72px)}
 .chip{position:absolute;width:16%;animation:float 4s infinite alternate ease-in-out}
-.c0,.c1{top:21%}.c2,.c3{bottom:19%}.c0,.c2{left:0}.c1,.c3{right:0;animation-delay:-2s}
+.c0,.c1{top:21%}.c2,.c3{bottom:19%}.c0,.c2{left:2vw}.c1,.c3{right:2vw;animation-delay:-2s}
 @keyframes float{to{translate:0 -24%;rotate:13deg}}
 @keyframes enter{from{opacity:0;transform:translateY(35px)}}
 .red,footer,aside{background:red;color:white}.red .btn,aside button{background:white;color:red}
@@ -45,7 +45,7 @@ aside{position:absolute;top:17px;right:17px;padding:44px 20px 32px;border-radius
 aside>button:first-child{position:absolute;right:14px;top:15px;color:white;background:none;padding:0}
 aside>a{font-size:26px;line-height:1.64}aside a:hover,footer a:hover{text-decoration:underline}
 aside:has(.grid){width:min(95%,850px);background:white;color:red}aside:has(.grid)>button:first-child{color:red}aside p button{display:inline;padding:8px}
-@media(max-width:650px){header{padding:16px 3%}header div:first-child a{display:none}header button,header div:first-child>*{padding:9px;font-size:12px}.cart img{width:24px}.cart{padding:0}.cart b{right:-8px;top:-8px}.chip{width:27%}.c2,.c3{bottom:10%}.intro span{font-size:13px}.grid{grid-template-columns:1fr 1fr}.wheel{height:85vw}.wheel div{width:54%}.wheel button{width:12vw;height:12vw;font-size:6vw}.product,footer{flex-direction:column;gap:25px}.product>*{width:87%}section{padding:18vw 4vw}}
+@media(max-width:650px){header{padding:16px 3%}header div:first-child a{display:none}header button,header div:first-child>*{padding:9px;font-size:12px}.cart img{width:24px}.cart{padding:0}.cart b{right:-8px;top:-8px}.c2,.c3{bottom:10%}.c0,.c2{left:3vw}.c1,.c3{right:3vw}.intro span{font-size:13px}.grid{grid-template-columns:1fr 1fr}.wheel{height:85vw}.wheel div{width:54%}.wheel button{width:12vw;height:12vw;font-size:6vw}.product,footer{flex-direction:column;gap:25px}.product>*{width:87%}section{padding:18vw 4vw}}
 
 :root{--forest:#153c28;--olive:#687735}
 body{color:var(--forest);background-color:#fffef9;background-image:radial-gradient(#c4cba5 .65px,transparent .9px)}
@@ -54,11 +54,11 @@ button,.btn,header div a,.red,footer,aside,.cart b{background-color:var(--forest
 header div:first-child>*,.red .btn,aside button,aside:has(.grid){color:var(--forest)}
 .brand{display:block;color:inherit;text-align:center;letter-spacing:.11em;font:700 clamp(20px,3vw,48px)/1 Georgia,serif}.brand small{display:block;font:600 .25em/1.8 Arial;letter-spacing:.32em}
 .intro strong{font-size:min(21vw,29svh)}
-.chip{width:min(14vw,190px);height:min(19vw,25svh);object-fit:contain;border-radius:12px}
+.chip{height:min(23vw,30svh);width:auto;object-fit:contain;filter:drop-shadow(0 14px 14px #153c2840)}
 .collection{width:min(100%,640px);margin:2rem auto;border-radius:18px}
 .wheel img,.grid img,.product>img{border-radius:12px}
 .grid h3{font-size:clamp(19px,2.6vw,46px)}
-@media(max-width:650px){header div{min-width:0}.chip{width:20vw}.intro strong{font-size:21vw}}
+@media(max-width:650px){header div{min-width:0}.chip{height:min(30vw,13svh)}.intro strong{font-size:21vw}}
 aside nav a{font-size:26px;line-height:1.65}
 .product .btn{margin:24px auto}
 @media(max-width:650px){header div:first-child a{display:block;padding:8px;font-size:12px}}
