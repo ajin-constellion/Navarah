@@ -427,7 +427,7 @@ function Rich({text}){
 
 function Brand(){return <img className="brand-logo" src="/navarah-logo.svg" alt="Navarah Food Products"/>}
 function Links({extra=false}){return <nav aria-label={extra?'Footer':'Main'}>{Object.entries(extra?{...menu,...legal}:menu).map(([name,url])=><a href={url} key={name}>{name}</a>)}</nav>}
-function Browse({label='Browse products',alt=false}){return <a className={'btn'+(alt?' alt':'')} href="/shop-all">{label}</a>}
+function Browse({label='Browse products',alt=false,href='/shop-all'}){return <a className={'btn'+(alt?' alt':'')} href={href}>{label}</a>}
 const igIcon=<svg className="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
 function Enquire({label='Order on Instagram',alt=false}){return <a className={'btn'+(alt?' alt':'')} href={instagram} target="_blank" rel="noopener noreferrer">{label}{igIcon}</a>}
 function Photo({index,eager=false}){return <img src={photos[index]} alt={altText(index)} loading={eager?'eager':'lazy'} decoding="async"/>}
@@ -446,19 +446,26 @@ function ProductGroup({spices = false}) {
  </section>
 }
 
-function Lineup(){
+function Lineup({indexes, title='The collection', lead='Swipe or use the arrows to explore Navarah sweets and savouries.', browseLabel='Browse products', browseHref='/shop-all', className='', children}){
  const [index,setIndex]=useState(0)
  const start=useRef(0)
- const step=offset=>setIndex(current=>(current+offset+photos.length)%photos.length)
- return <section><h2>The collection</h2><p className="section-lead">Swipe or use the arrows to explore Navarah sweets, savouries and whole spices.</p><Browse/><div className="wheel" onPointerDown={event=>start.current=event.clientX} onPointerUp={event=>{const delta=event.clientX-start.current;if(Math.abs(delta)>35)step(-Math.sign(delta))}}>
- {photos.map((url,i)=>{const distance=(i-index+photos.length+Math.floor(photos.length/2))%photos.length-Math.floor(photos.length/2)
- return <div key={url} style={{transform:'translate('+distance*90+'%,'+distance**2*9+'%) rotate('+(distance*22-5)+'deg)',opacity:Math.abs(distance)>2?0:1,zIndex:4-Math.abs(distance)}}><Photo index={i}/></div>})}
+ const count=indexes.length
+ const step=offset=>setIndex(current=>(current+offset+count)%count)
+ const active=indexes[index]
+ return <section className={className}><h2>{title}</h2><p className="section-lead">{lead}</p><Browse label={browseLabel} href={browseHref}/><div className="wheel" onPointerDown={event=>start.current=event.clientX} onPointerUp={event=>{const delta=event.clientX-start.current;if(Math.abs(delta)>35)step(-Math.sign(delta))}}>
+ {indexes.map((photoIndex,pos)=>{const distance=(pos-index+count+Math.floor(count/2))%count-Math.floor(count/2)
+ return <div key={photos[photoIndex]} style={{transform:'translate('+distance*90+'%,'+(distance**2*9)+'%) rotate('+(distance*22-5)+'deg)',opacity:Math.abs(distance)>2?0:1,zIndex:4-Math.abs(distance)}}><Photo index={photoIndex}/></div>})}
  <button aria-label="Previous product" onClick={()=>step(-1)}>←</button><button aria-label="Next product" onClick={()=>step(1)}>→</button></div>
- <h3>{names[index]}</h3><div className="cta-row"><a className="btn" href={products[index]}>View product</a><Enquire alt/></div></section>
+ <h3>{names[active]}</h3><div className="cta-row"><a className="btn" href={products[active]}>View product</a><Enquire alt/></div>{children}</section>
 }
+const sweetIndexes=products.map((_,i)=>i).slice(0,spiceStart)
+const spiceIndexes=products.map((_,i)=>i).slice(spiceStart)
 
 function Home(){
- return <><section className="hero">{heroSpices.map((src,n)=><img key={src} className={'chip c'+n} src={src} alt="" loading="eager" decoding="async"/>)}<div className="intro"><span>Thodupuzha, Kerala</span><h1>Kerala Sweets &amp; Spices<strong>Navarah</strong></h1><p className="hero-copy">Traditional Kerala sweets, crunchy savouries and whole spices, handmade in small batches in Thodupuzha.</p><div className="cta-row"><Browse/><Enquire alt/></div></div></section><Lineup/>
+ return <><section className="hero">{heroSpices.map((src,n)=><img key={src} className={'chip c'+n} src={src} alt="" loading="eager" decoding="async"/>)}<div className="intro"><span>Thodupuzha, Kerala</span><h1>Kerala Sweets &amp; Spices<strong>Navarah</strong></h1><p className="hero-copy">Traditional Kerala sweets, crunchy savouries and whole spices, handmade in small batches in Thodupuzha.</p><div className="cta-row"><Browse/><Enquire alt/></div></div></section><Lineup indexes={sweetIndexes} lead="Swipe or use the arrows to explore Navarah sweets and savouries."/>
+ <Lineup indexes={spiceIndexes} className="spices" title="The spice collection" lead={<Rich text="Whole spices from Kerala, packed in small batches in Thodupuzha: green cardamom, black pepper, cloves and cumin. Swipe through the spice range or browse the [whole spices collection](/kerala-whole-spices)."/>} browseLabel="Browse whole spices" browseHref="/kerala-whole-spices">
+  <p className="collection-copy"><Rich text="Navarah whole spices are packed in small batches in Thodupuzha, Idukki district, Kerala. Explore [whole green cardamom](/product/cardamom) (elaichi) for chai, payasam and biryani, [whole black peppercorns](/product/black-pepper) (kurumulaku) for rasam, curries and marinades, [cloves](/product/cloves) (grambu) for biryani and garam masala, and [cumin seeds](/product/cumin) (jeerakam) for tempering dals. Read our [Kerala whole spices guide](/guides/kerala-whole-spices) for uses and storage tips, or message us on Instagram to order whole spices online."/></p>
+ </Lineup>
  <section className="red wave"><h2>Sweets &amp; savouries</h2><p className="section-lead"><Rich text="Jaggery sweets, groundnut balls, ring murukku, sev and colourful sugar treats, all made in small batches in our Thodupuzha kitchen. Explore the [Kerala sweets and savouries collection](/kerala-sweets-savouries)."/></p><img className="collection" src="/catalog/collection_01_flatlay_snack_range.webp" alt="Navarah assortment of traditional Kerala sweets and savouries" loading="lazy" decoding="async"/><Browse label="Explore all products"/></section>
  <ProductGroup spices/>
  <section className="highlights"><span className="eyebrow">Why Navarah</span><h2>Made in small batches, the traditional way</h2><p className="section-lead">Navarah Food Products brings together the flavours of a Kerala kitchen: freshly prepared snacks, festive sweets and fragrant whole spices, packed with care in Thodupuzha.</p><div className="info-grid three"><article><h3>Fresh sweets &amp; savouries</h3><p>From jaggery chips and nutty sweets to crisp murukku and sev, our snacks are made in small batches and best enjoyed fresh.</p></article><article><h3>Whole Kerala spices</h3><p>Cardamom, black pepper, cloves and cumin with their natural aroma intact, ready for chai, curries and festive cooking.</p></article><article><h3>Order easily on Instagram</h3><p>Message us at @navarahthodupuzha to check availability, arrange delivery or plan a festive and bulk order.</p></article></div><div className="cta-row"><Browse label="Shop all products"/><a className="btn alt" href="/about">Our story</a><a className="btn alt" href="/guides">Kerala food guides</a></div></section>

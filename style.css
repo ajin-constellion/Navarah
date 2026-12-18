@@ -106,6 +106,8 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 14px;max
 .crumbs span[aria-current]{opacity:.7}
 .hero-copy{font:600 clamp(15px,1.7vw,21px)/1.45 Arial;max-width:30em;margin:0 auto 4px}
 .section-lead{font:500 clamp(16px,1.6vw,21px)/1.5 Arial;max-width:42em;margin:0 auto 22px;color:var(--forest)}
+.collection-copy{max-width:46em;margin:28px auto 0;font:500 clamp(15px,1.3vw,19px)/1.65 Arial;color:#24382b}
+.collection-copy a{text-decoration:underline;text-decoration-color:var(--olive);text-underline-offset:3px}
 .red .section-lead,.red>p{color:#fffef9}
 .info-grid.three{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1000px}
 .highlights{background:#f6f5ed}
